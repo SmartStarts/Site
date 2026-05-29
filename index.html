@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Starts — Intelligence stratégique de la mobilité internationale. Consulting, études d'impact et coaching pour particuliers et entreprises.">
+  <title>Smart Starts | Intelligence Stratégique de la Mobilité Internationale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #B8954A;
+      --gold-light: #D4AF70;
+      --gold-pale: #F5EDD8;
+      --ink: #0F0E0B;
+      --ink-60: rgba(15,14,11,0.6);
+      --ink-20: rgba(15,14,11,0.12);
+      --cream: #FAF8F3;
+      --white: #FFFFFF;
+      --section-pad: clamp(80px, 10vw, 140px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px clamp(24px, 6vw, 80px);
+      background: rgba(250,248,243,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ink-20);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold); color: var(--white); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px clamp(24px, 6vw, 80px) 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,149,74,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-60);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 16px 36px;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #9a7a38; transform: translateY(-1px); }
+
+    .btn-outline {
+      padding: 16px 36px;
+      border: 1px solid var(--ink-20);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-stat-card {
+      background: var(--white);
+      border: 1px solid var(--ink-20);
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .hero-stat-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+    }
+
+    .hero-globe {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 320px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .globe-svg-wrap {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section {
+      padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-body {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-60);
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-top: 40px;
+    }
+
+    .pillar {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--ink-20);
+      align-items: flex-start;
+    }
+
+    .pillar:last-child { border-bottom: 1px solid var(--ink-20); }
+
+    .pillar-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--gold);
+      min-width: 24px;
+      padding-top: 2px;
+    }
+
+    .pillar-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .pillar-text p {
+      font-size: 14px;
+      color: var(--ink-60);
+      line-height: 1.6;
+    }
+
+    .about-quote {
+      background: var(--gold-pale);
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .about-quote::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      color: var(--gold);
+      opacity: 0.2;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .about-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 72px;
+      align-items: end;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+
+    .service-tag {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-60);
+      margin-bottom: 24px;
+    }
+
+    .service-deliverables {
+      border-top: 1px solid var(--ink-20);
+      padding-top: 20px;
+    }
+
+    .service-deliverables h4 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+      margin-bottom: 12px;
+    }
+
+    .service-deliverables ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-deliverables li {
+      font-size: 13px;
+      color: var(--ink-60);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .service-deliverables li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    /* ── METHOD ── */
+    #method {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    #method .section-title { color: var(--white); }
+    #method .section-body { color: rgba(255,255,255,0.55); }
+
+    .method-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .method-step {
+      padding: 36px 28px;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    .method-step:hover { background: rgba(184,149,74,0.08); }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── AUDIENCES ── */
+    #audiences { background: var(--white); }
+
+    .audiences-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .audience-card {
+      padding: 48px 40px;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .audience-card.featured {
+      background: var(--gold-pale);
+    }
+
+    .audience-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .audience-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .audience-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink-60);
+      margin-bottom: 32px;
+    }
+
+    .audience-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audience-list li {
+      font-size: 14px;
+      color: var(--ink);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .audience-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── IMPACT STUDIES ── */
+    #impact {
+      background: var(--cream);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 60px;
+      align-items: start;
+    }
+
+    .impact-dimensions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .dimension-card {
+      background: var(--white);
+      padding: 24px 20px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .dimension-card:hover { border-top-color: var(--gold); }
+
+    .dimension-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .dimension-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .dimension-desc {
+      font-size: 12px;
+      color: var(--ink-60);
+      line-height: 1.6;
+    }
+
+    .impact-visual {
+      background: var(--white);
+      padding: 40px;
+    }
+
+    .impact-visual h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      margin-bottom: 32px;
+    }
+
+    .data-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .data-label {
+      font-size: 12px;
+      color: var(--ink-60);
+      min-width: 120px;
+    }
+
+    .data-bar-wrap {
+      flex: 1;
+      height: 4px;
+      background: var(--ink-20);
+      position: relative;
+    }
+
+    .data-bar {
+      height: 100%;
+      background: var(--gold);
+      transition: width 1s ease;
+    }
+
+    .data-value {
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ── CTA BAND ── */
+    #cta {
+      background: var(--gold);
+      padding: 100px clamp(24px, 6vw, 80px);
+      text-align: center;
+    }
+
+    #cta .section-tag { color: rgba(255,255,255,0.7); }
+
+    #cta .section-title {
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      padding: 16px 40px;
+      background: var(--white);
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-white:hover { transform: translateY(-2px); }
+
+    .btn-ghost-white {
+      padding: 16px 40px;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost-white:hover { border-color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 60px clamp(24px, 6vw, 80px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 12px;
+      text-align: right;
+      line-height: 2;
+    }
+
+    /* ── MOBILE ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .method-steps { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 100px; }
+      #about { grid-template-columns: 1fr; }
+      .services-header { grid-template-columns: 1fr; margin-bottom: 40px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .method-steps { grid-template-columns: 1fr; }
+      .audiences-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .impact-dimensions { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .footer-copy { text-align: left; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-visual { display: none; }
+    }
+
+    /* ── FADE-IN ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Smart <span>Starts</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#method">Méthode</a></li>
+    <li><a href="#audiences">Pour qui</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Nous contacter</a>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">À propos</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#method" onclick="toggleMenu()">Méthode</a>
+  <a href="#audiences" onclick="toggleMenu()">Pour qui</a>
+  <a href="#cta" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <p class="hero-eyebrow fade-in">Intelligence stratégique · Mobilité internationale</p>
+    <h1 class="hero-title fade-in">
+      Ouvrir le monde,<br>
+      <em>avec méthode</em>
+    </h1>
+    <p class="hero-sub fade-in">
+      Smart Starts accompagne entreprises et particuliers dans leurs projets d'implantation et de mobilité internationale — en croisant intelligence culturelle, données macroéconomiques et expertise de terrain.
+    </p>
+    <div class="hero-ctas fade-in">
+      <a href="#services" class="btn-primary">Découvrir nos services</a>
+      <a href="#cta" class="btn-outline">Prendre contact</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat-card fade-in">
+      <div class="stat-number">+60</div>
+      <div class="stat-label">Marchés couverts par notre réseau</div>
+    </div>
+    <div class="hero-stat-card fade-in">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Expertises complémentaires : consulting · études · coaching</div>
+    </div>
+    <div class="hero-stat-card fade-in">
+      <div class="stat-number">360°</div>
+      <div class="stat-label">Analyse : culture, religion, langue, macro-économie</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="section-tag fade-in">Notre raison d'être</p>
+    <h2 class="section-title fade-in">La mobilité internationale<br><em>est une science</em></h2>
+    <p class="section-body fade-in">
+      S'implanter ou s'installer à l'étranger ne s'improvise pas. Smart Starts traduit la complexité des environnements internationaux en décisions claires, grâce à une intelligence stratégique qui croise les facteurs humains et économiques.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar fade-in">
+        <div class="pillar-num">01</div>
+        <div class="pillar-text">
+          <strong>Intelligence culturelle</strong>
+          <p>Religion, langue, codes sociaux, spécificités interculturelles — chaque marché est décrypté dans sa profondeur.</p>
+        </div>
+      </div>
+      <div class="pillar fade-in">
+        <div class="pillar-num">02</div>
+        <div class="pillar-text">
+          <strong>Data macro-économique</strong>
+          <p>Croisement des indicateurs économiques, réglementaires et géopolitiques pour une décision éclairée.</p>
+        </div>
+      </div>
+      <div class="pillar fade-in">
+        <div class="pillar-num">03</div>
+        <div class="pillar-text">
+          <strong>Accompagnement sur mesure</strong>
+          <p>Chaque mission est unique. Nos livrables sont calibrés à votre situation, vos objectifs, votre calendrier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-quote fade-in">
+    <blockquote>
+      "La mobilité internationale, c'est l'art de savoir où l'on va avant même d'avoir bougé."
+    </blockquote>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-tag fade-in">Ce que nous faisons</p>
+      <h2 class="section-title fade-in">Nos <em>trois piliers</em><br>d'intervention</h2>
+    </div>
+    <p class="section-body fade-in">
+      Du diagnostic stratégique à l'accompagnement individuel, Smart Starts intervient à chaque étape de votre projet de mobilité internationale.
+    </p>
+  </div>
+  <div class="services-grid">
+
+    <!-- Service 1 -->
+    <div class="service-card fade-in">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M4 24h40M24 4a32 32 0 0 1 0 40M24 4a32 32 0 0 0 0 40"/>
+        <path d="M8 16h32M8 32h32"/>
+      </svg>
+      <p class="service-tag">Consulting entreprise</p>
+      <h3 class="service-title">Stratégies d'implantation internationale</h3>
+      <p class="service-desc">
+        Nous concevons des stratégies d'entrée sur marché sur mesure pour les entreprises souhaitant s'implanter à l'international. Notre approche intègre l'intelligence stratégique de la mobilité avec une lecture fine des réalités locales.
+      </p>
+      <div class="service-deliverables">
+        <h4>Livrables</h4>
+        <ul>
+          <li>Études d'impact culturel et interculturel</li>
+          <li>Analyse des spécificités religieuses et linguistiques</li>
+          <li>Croisement avec data macro-économique pays</li>
+          <li>Cartographie des risques et opportunités</li>
+          <li>Feuille de route d'implantation</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card fade-in">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 36L18 24l8 8 16-20"/>
+        <circle cx="18" cy="24" r="2" fill="currentColor"/>
+        <circle cx="26" cy="32" r="2" fill="currentColor"/>
+        <path d="M32 10h10v10"/>
+      </svg>
+      <p class="service-tag">Études d'impact</p>
+      <h3 class="service-title">Intelligence stratégique croisée</h3>
+      <p class="service-desc">
+        Des études approfondies combinant dimensions humaines et économiques. Chaque rapport livre une lecture multidimensionnelle du marché cible : culture, religion, langue, interculturel, données macroéconomiques.
+      </p>
+      <div class="service-deliverables">
+        <h4>Axes couverts</h4>
+        <ul>
+          <li>Environnement culturel et religieux</li>
+          <li>Barrières et atouts linguistiques</li>
+          <li>Spécificités pays et régionales</li>
+          <li>Données macroéconomiques contextualisées</li>
+          <li>Risques interculturels et recommandations</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card fade-in">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="14" r="8"/>
+        <path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/>
+        <path d="M34 26l4 4-4 4M14 26l-4 4 4 4"/>
+      </svg>
+      <p class="service-tag">Coaching particuliers</p>
+      <h3 class="service-title">Votre projet international, piloté à la perfection</h3>
+      <p class="service-desc">
+        Vous êtes un particulier avec un projet de vie à l'international ? Smart Starts vous accompagne de A à Z avec une planification entièrement personnalisée, adaptée à votre profil, vos contraintes et vos ambitions.
+      </p>
+      <div class="service-deliverables">
+        <h4>Ce que vous obtenez</h4>
+        <ul>
+          <li>Bilan de situation et définition du projet</li>
+          <li>Sélection des destinations adaptées à votre profil</li>
+          <li>Plan d'action détaillé et séquencé</li>
+          <li>Préparation interculturelle et pratique</li>
+          <li>Suivi et ajustements en continu</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <p class="section-tag fade-in">Notre approche</p>
+  <h2 class="section-title fade-in">Une méthode <em>éprouvée</em></h2>
+  <p class="section-body fade-in">
+    De la première consultation au livrable final, chaque mission suit un processus rigoureux qui garantit pertinence, profondeur et applicabilité.
+  </p>
+  <div class="method-steps">
+    <div class="method-step fade-in">
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnostic</div>
+      <p class="step-desc">Identification précise de vos enjeux, objectifs et contraintes spécifiques. Cadrage de la mission et de ses livrables.</p>
+    </div>
+    <div class="method-step fade-in">
+      <div class="step-num">02</div>
+      <div class="step-title">Analyse</div>
+      <p class="step-desc">Collecte et croisement des données : terrain, études documentaires, réseau d'experts locaux, indicateurs macro-économiques.</p>
+    </div>
+    <div class="method-step fade-in">
+      <div class="step-num">03</div>
+      <div class="step-title">Intelligence</div>
+      <p class="step-desc">Synthèse stratégique intégrant culture, religion, langue, interculturel et data économique dans une lecture cohérente et actionnelle.</p>
+    </div>
+    <div class="method-step fade-in">
+      <div class="step-num">04</div>
+      <div class="step-title">Déploiement</div>
+      <p class="step-desc">Remise des livrables, plan d'action et accompagnement dans la mise en œuvre. Suivi et ajustements selon l'évolution du contexte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section id="audiences">
+  <p class="section-tag fade-in">Pour qui ?</p>
+  <h2 class="section-title fade-in">Entreprises &amp; <em>Particuliers</em></h2>
+  <div class="audiences-grid">
+    <div class="audience-card fade-in">
+      <p class="audience-label">Organisations & Entreprises</p>
+      <h3 class="audience-title">Vous développez votre activité à l'international</h3>
+      <p class="audience-desc">PME, ETI, grandes entreprises ou organisations souhaitant s'implanter sur de nouveaux marchés avec une stratégie fondée sur l'intelligence.</p>
+      <ul class="audience-list">
+        <li>Vous entrez sur un marché inconnu</li>
+        <li>Vous recrutez des talents à l'étranger</li>
+        <li>Vous déployez des équipes expatriées</li>
+        <li>Vous cherchez à éviter les erreurs culturelles coûteuses</li>
+        <li>Vous évaluez la faisabilité d'une implantation</li>
+      </ul>
+    </div>
+    <div class="audience-card featured fade-in">
+      <p class="audience-label">Particuliers</p>
+      <h3 class="audience-title">Vous construisez votre projet de vie à l'étranger</h3>
+      <p class="audience-desc">Professionnels en mobilité, familles expatriées, entrepreneurs nomades ou jeunes diplômés : Smart Starts planifie chaque étape de votre aventure internationale.</p>
+      <ul class="audience-list">
+        <li>Vous ne savez pas par où commencer</li>
+        <li>Vous cherchez la destination la plus adaptée</li>
+        <li>Vous avez besoin d'un plan d'action clair et réaliste</li>
+        <li>Vous souhaitez anticiper les chocs culturels</li>
+        <li>Vous voulez partir en confiance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STUDIES -->
+<section id="impact">
+  <p class="section-tag fade-in">Études d'impact</p>
+  <h2 class="section-title fade-in">La profondeur comme<br><em>avantage concurrentiel</em></h2>
+  <div class="impact-grid">
+    <div>
+      <p class="section-body fade-in" style="margin-bottom: 40px;">
+        Nos études d'impact croisent des dimensions rarement combinées : facteurs humains, culturels et religieux avec la réalité macro-économique des pays cibles. Le résultat : des décisions mieux fondées, des risques mieux anticipés.
+      </p>
+      <div class="impact-dimensions">
+        <div class="dimension-card fade-in">
+          <div class="dimension-icon">🕌</div>
+          <div class="dimension-name">Religion</div>
+          <p class="dimension-desc">Pratiques, jours fériés, tabous, rites et impact sur le business.</p>
+        </div>
+        <div class="dimension-card fade-in">
+          <div class="dimension-icon">🗣</div>
+          <div class="dimension-name">Langue</div>
+          <p class="dimension-desc">Barrières linguistiques, dialectes, langue des affaires.</p>
+        </div>
+        <div class="dimension-card fade-in">
+          <div class="dimension-icon">🤝</div>
+          <div class="dimension-name">Interculturel</div>
+          <p class="dimension-desc">Codes sociaux, hiérarchie, négociation, prise de décision.</p>
+        </div>
+        <div class="dimension-card fade-in">
+          <div class="dimension-icon">📊</div>
+          <div class="dimension-name">Macro-économie</div>
+          <p class="dimension-desc">PIB, inflation, risque-pays, cadre réglementaire, flux.</p>
+        </div>
+      </div>
+    </div>
+    <div class="impact-visual fade-in">
+      <h3>Exemple de couverture analytique</h3>
+      <div class="data-row">
+        <div class="data-label">Contexte culturel</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 95%"></div></div>
+        <div class="data-value">95%</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">Environnement religieux</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 90%"></div></div>
+        <div class="data-value">90%</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">Analyse linguistique</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 85%"></div></div>
+        <div class="data-value">85%</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">Data macro-éco</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 100%"></div></div>
+        <div class="data-value">100%</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">Spécificités pays</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 88%"></div></div>
+        <div class="data-value">88%</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">Risques interculturels</div>
+        <div class="data-bar-wrap"><div class="data-bar" style="width: 92%"></div></div>
+        <div class="data-value">92%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="section-tag">Commençons ensemble</p>
+  <h2 class="section-title">Votre projet mérite<br><em>une stratégie à sa hauteur</em></h2>
+  <div class="cta-group">
+    <a href="mailto:contact@smartstarts.com" class="btn-white">Demander un devis</a>
+    <a href="mailto:contact@smartstarts.com" class="btn-ghost-white">Planifier un appel découverte</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Smart <span>Starts</span></div>
+    <p class="footer-tagline">Intelligence stratégique de la mobilité internationale — consulting, études d'impact et coaching sur mesure pour entreprises et particuliers.</p>
+    <div class="footer-links">
+      <a href="#about">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#method">Méthode</a>
+      <a href="#audiences">Pour qui</a>
+      <a href="#cta">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <div>© 2025 Smart Starts</div>
+    <div>Tous droits réservés</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
